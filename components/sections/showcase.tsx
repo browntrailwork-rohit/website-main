@@ -1,0 +1,11 @@
+import { ArrowRight, Compass, Sparkles } from "lucide-react"
+import { photo } from "./photo"
+
+export function Showcase() {
+  return (
+    <section className="showcase section-pad" aria-labelledby="showcase-title">
+      <div className="showcase-copy"><div className="section-kicker"><span>ONE CONSIDERED EXPERIENCE</span></div><h2 id="showcase-title">Intelligence behind<br />every journey<span className="yellow-period">.</span></h2><p>Four important travel decisions, connected through one intelligent experience.</p><a className="text-link" href="#how-it-works">See how it comes together <ArrowRight aria-hidden="true" /></a></div>
+      <div className="product-window"><div className="window-top"><span className="window-dots"><i/><i/><i/></span><span className="window-title">A BROWNTRAIL CONCEPT</span><span className="window-menu"><span/><span/><span/></span></div><div className="product-screen"><div className="product-sidebar"><span className="mini-brand"><Compass aria-hidden="true" /> browntrail</span><small>YOUR JOURNEY</small><span className="sidebar-active">Discover</span><span>Where to stay</span><span>Your shortlist</span><div className="sidebar-avatar">B</div></div><div className="product-main"><div className="product-greeting"><small>YOUR NEXT CHAPTER</small><h3>Somewhere wonderful.</h3><p>A few ideas, picked for the way you travel.</p></div><div className="product-destination"><img src={photo("photo-1530789253388-582c481c54b0", 900)} alt="Aerial view of a tropical island and turquoise sea" loading="lazy"/><div><small>THAILAND · 5 NIGHTS</small><strong>Phuket, at your pace</strong><span>Culture · Coast · Good food</span></div></div><div className="product-mini-row"><div><span className="mini-label">YOUR TRAVEL STYLE</span><strong>Unhurried explorer</strong><span>Nature · Local finds · Comfort</span></div><div className="product-pill"><Sparkles aria-hidden="true"/> Thoughtfully matched</div></div><div className="product-bottom"><span><i/>Your ideas, brought together</span><span>Conceptual preview</span></div></div></div><div className="window-caption"><span>Conceptual product visual</span><span>Designed around your decisions <ArrowRight aria-hidden="true" /></span></div></div>
+    </section>
+  )
+}
