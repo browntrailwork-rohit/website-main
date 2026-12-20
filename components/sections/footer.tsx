@@ -20,6 +20,7 @@ export function Footer({ homePath = "" }: FooterProps) {
           </div>
         </div>
       </div>
+      <a className="footer-wordmark" href={`${homePath}#home`} aria-label="Browntrail home">browntrail<span>.</span></a>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Browntrail. All rights reserved.</span>
         <nav className="footer-legal-links" aria-label="Legal">
