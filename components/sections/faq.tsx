@@ -13,7 +13,7 @@ const questions = [
 
 export function Faq() {
   return (
-    <section className="faq section-pad" id="faq">
+    <section className="faq section-pad" id="faq" data-reveal>
       <div className="faq-intro"><div className="section-kicker"><span>GOOD QUESTIONS</span></div><h2>A little more<br/>clarity<span className="yellow-period">.</span></h2><p>The details matter. Here are a few things worth knowing.</p></div>
       <div className="faq-list">{questions.map(([question, answer]) => <details className="faq-item" key={question}><summary>{question}<ChevronDown aria-hidden="true"/></summary><p>{answer}</p></details>)}</div>
     </section>

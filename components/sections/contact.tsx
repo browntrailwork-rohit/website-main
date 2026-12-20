@@ -13,8 +13,8 @@ type ContactProps = {
 
 export function Contact({ inquiry, formMessage, onInquiryChange, onSubmit }: ContactProps) {
   return (
-    <section className="contact section-pad" id="contact">
-      <div className="contact-intro"><div className="section-kicker"><span>LET&apos;S TALK</span></div><h2>Let&apos;s start<br/>a conversation<span className="yellow-period">.</span></h2><p>Whether you&apos;re a traveller, travel professional, potential partner, or investor, we&apos;d love to hear from you.</p><div className="contact-photo"><img src={photo("photo-1500530855697-b586d89ba3ee", 1000)} alt="A winding path through a quiet mountain landscape" loading="lazy"/><span>Every great journey starts somewhere.</span></div></div>
+    <section className="contact section-pad" id="contact" data-reveal>
+      <div className="contact-intro"><div className="section-kicker"><span>LET&apos;S TALK</span></div><h2>Let&apos;s start<br/>a conversation<span className="yellow-period">.</span></h2><p>Whether you&apos;re a traveller, travel professional, potential partner, or investor, we&apos;d love to hear from you.</p><div className="contact-photo"><img src={photo("photo-1464822759023-fed622ff2c3b")} alt="A mountain range rising above a winding alpine path" loading="lazy"/><span>Every great journey starts somewhere.</span></div></div>
       <form className="contact-form" onSubmit={onSubmit}>
         <div className="form-pair"><label>Full name<input name="name" autoComplete="name" required placeholder="Your name"/></label><label>Email address<input name="email" type="email" autoComplete="email" required placeholder="you@example.com"/></label></div>
         <label>Company <span className="optional">OPTIONAL</span><input name="company" autoComplete="organization" placeholder="Your company"/></label>

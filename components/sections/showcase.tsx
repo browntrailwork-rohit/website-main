@@ -1,11 +1,31 @@
-import { ArrowRight, Compass, Sparkles } from "lucide-react"
+import { ArrowRight, Compass, MapPin, Sparkles } from "lucide-react"
 import { photo } from "./photo"
 
 export function Showcase() {
   return (
-    <section className="showcase section-pad" aria-labelledby="showcase-title">
-      <div className="showcase-copy"><div className="section-kicker"><span>ONE CONSIDERED EXPERIENCE</span></div><h2 id="showcase-title">Intelligence behind<br />every journey<span className="yellow-period">.</span></h2><p>Four important travel decisions, connected through one intelligent experience.</p><a className="text-link" href="#how-it-works">See how it comes together <ArrowRight aria-hidden="true" /></a></div>
-      <div className="product-window"><div className="window-top"><span className="window-dots"><i/><i/><i/></span><span className="window-title">A BROWNTRAIL CONCEPT</span><span className="window-menu"><span/><span/><span/></span></div><div className="product-screen"><div className="product-sidebar"><span className="mini-brand"><Compass aria-hidden="true" /> browntrail</span><small>YOUR JOURNEY</small><span className="sidebar-active">Discover</span><span>Where to stay</span><span>Your shortlist</span><div className="sidebar-avatar">B</div></div><div className="product-main"><div className="product-greeting"><small>YOUR NEXT CHAPTER</small><h3>Somewhere wonderful.</h3><p>A few ideas, picked for the way you travel.</p></div><div className="product-destination"><img src={photo("photo-1530789253388-582c481c54b0", 900)} alt="Aerial view of a tropical island and turquoise sea" loading="lazy"/><div><small>THAILAND · 5 NIGHTS</small><strong>Phuket, at your pace</strong><span>Culture · Coast · Good food</span></div></div><div className="product-mini-row"><div><span className="mini-label">YOUR TRAVEL STYLE</span><strong>Unhurried explorer</strong><span>Nature · Local finds · Comfort</span></div><div className="product-pill"><Sparkles aria-hidden="true"/> Thoughtfully matched</div></div><div className="product-bottom"><span><i/>Your ideas, brought together</span><span>Conceptual preview</span></div></div></div><div className="window-caption"><span>Conceptual product visual</span><span>Designed around your decisions <ArrowRight aria-hidden="true" /></span></div></div>
+    <section className="showcase section-pad" id="showcase" data-reveal>
+      <div className="showcase-copy">
+        <div className="section-kicker"><span>A MORE CONSIDERED VIEW</span><span className="kicker-line" /></div>
+        <h2 id="showcase-title">The details,<br />in their place<span className="yellow-period">.</span></h2>
+        <p>Experiences, places to stay, and the details around them — brought together with your way of travelling in mind.</p>
+        <a className="text-link" href="#how-it-works">How the journey takes shape <ArrowRight aria-hidden="true" /></a>
+      </div>
+      <div className="product-stage" aria-labelledby="product-preview-title">
+        <img src={photo("photo-1530789253388-582c481c54b0")} alt="A traveller watching hot-air balloons lift over the Cappadocia valley" loading="lazy" />
+        <div className="product-stage-shade" />
+        <span className="product-stage-label">A CONCEPTUAL PREVIEW</span>
+        <div className="product-preview">
+          <div className="preview-top"><span><Compass aria-hidden="true" /> BROWNTRAIL NOTES</span><Sparkles aria-hidden="true" /></div>
+          <span className="preview-destination">TURKEY <i /> FIVE NIGHTS</span>
+          <h3 id="product-preview-title">Somewhere wonderful.</h3>
+          <p>A few ideas for a slower valley escape.</p>
+          <div className="preview-divider" />
+          <div className="preview-item"><span>01</span><div><small>EXPERIENCE</small><strong>A morning above the valley</strong></div><ArrowRight aria-hidden="true" /></div>
+          <div className="preview-item"><span>02</span><div><small>NEIGHBOURHOOD</small><strong>Close to local life</strong></div><MapPin aria-hidden="true" /></div>
+          <div className="preview-item"><span>03</span><div><small>STAY</small><strong>A place to unwind</strong></div><ArrowRight aria-hidden="true" /></div>
+        </div>
+        <p className="product-disclaimer">Illustrative product concept. Not a live planning or booking experience.</p>
+      </div>
     </section>
   )
 }

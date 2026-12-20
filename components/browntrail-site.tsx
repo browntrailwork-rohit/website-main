@@ -23,9 +23,16 @@ export function BrowntrailSite() {
   const [navScrolled, setNavScrolled] = useState(false)
 
   useEffect(() => {
-    const updateNav = () => setNavScrolled(window.scrollY > 24)
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const updateNav = () => {
+      setNavScrolled(window.scrollY > 24)
+      if (!prefersReducedMotion) {
+        document.documentElement.style.setProperty("--hero-parallax", `${Math.min(window.scrollY * 0.12, 70)}px`)
+      }
+    }
     updateNav()
     window.addEventListener("scroll", updateNav, { passive: true })
+    document.documentElement.classList.add("motion-ready")
 
     const sections = document.querySelectorAll<HTMLElement>("main section[id], main header[id]")
     const observer = new IntersectionObserver((entries) => {
@@ -33,9 +40,20 @@ export function BrowntrailSite() {
       if (visible) setActiveSection(visible.target.id)
     }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.2, 0.5] })
     sections.forEach((section) => observer.observe(section))
+    const revealObserver = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible")
+          currentObserver.unobserve(entry.target)
+        }
+      })
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 })
+    document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((section) => revealObserver.observe(section))
     return () => {
       window.removeEventListener("scroll", updateNav)
       observer.disconnect()
+      revealObserver.disconnect()
+      document.documentElement.classList.remove("motion-ready")
     }
   }, [])
 
