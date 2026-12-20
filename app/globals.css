@@ -50,17 +50,24 @@ button, a, summary, input, textarea, select { -webkit-tap-highlight-color: trans
 ::selection { background: var(--sand); color: var(--foreground); }
 .site-shell { width: 100%; overflow-x: clip; }
 
-.site-nav { position: fixed; top: 14px; left: 50%; z-index: 50; display: flex; width: min(calc(100% - 40px), 1360px); height: 68px; align-items: center; justify-content: space-between; padding: 0 clamp(18px, 2.5vw, 36px); transform: translateX(-50%); border: 1px solid rgb(255 255 255 / 72%); border-radius: var(--radius-pill); background: rgb(250 248 243 / 92%); color: var(--foreground); box-shadow: var(--shadow-float); backdrop-filter: blur(16px) saturate(115%); transition: background .3s ease, border-color .3s ease, box-shadow .3s ease; }
-.site-nav-scrolled { border-color: rgb(233 227 218 / 90%); background: rgb(250 248 243 / 98%); box-shadow: 0 10px 28px rgb(48 38 29 / 8%); }
-.brand { display: inline-flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 600; letter-spacing: -.055em; white-space: nowrap; }
-.brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid currentColor; border-radius: 50%; color: var(--brand); }
+.site-nav { position: fixed; top: 14px; left: 50%; z-index: 50; display: flex; width: min(calc(100% - 40px), 1360px); height: 68px; align-items: center; justify-content: space-between; padding: 0 clamp(18px, 2.5vw, 36px); transform: translateX(-50%); border: 1px solid transparent; border-radius: var(--radius-pill); background: transparent; color: white; box-shadow: none; backdrop-filter: none; transition: background-color .4s ease-in-out, color .4s ease-in-out, border-color .4s ease-in-out, box-shadow .4s ease-in-out, backdrop-filter .4s ease-in-out; }
+.site-nav-scrolled { border-color: rgb(233 227 218 / 90%); background: rgb(250 248 243 / 98%); color: var(--foreground); box-shadow: 0 10px 28px rgb(48 38 29 / 8%); backdrop-filter: blur(16px) saturate(115%); }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: inherit; font-size: 25px; font-weight: 600; letter-spacing: -.055em; white-space: nowrap; transition: color .4s ease-in-out; }
+.brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid currentColor; border-radius: 50%; color: var(--brand); transition: color .4s ease-in-out, border-color .4s ease-in-out; }
 .brand-mark svg { width: 18px; height: 18px; stroke-width: 1.7; }
 .brand-period, .yellow-period { color: var(--brand); }
+.brand-period { transition: color .4s ease-in-out; }
 .nav-links { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 36px); margin-left: auto; margin-right: 36px; }
-.nav-links a { color: #625a52; font-size: 14px; font-weight: 500; transition: color .2s ease; white-space: nowrap; }
+.nav-links a { color: #625a52; font-size: 14px; font-weight: 500; transition: color .4s ease-in-out; white-space: nowrap; }
 .nav-links a:hover, .nav-links a.nav-active { color: var(--brand); }
-.nav-cta, .nav-mobile-contact { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; border: 1px solid transparent; border-radius: var(--radius-pill); background: var(--brand); color: white; font-size: 13px; font-weight: 500; transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease; white-space: nowrap; }
+.nav-cta, .nav-mobile-contact { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; border: 1px solid transparent; border-radius: var(--radius-pill); background: var(--brand); color: white; font-size: 13px; font-weight: 500; transition: background-color .4s ease-in-out, color .4s ease-in-out, border-color .4s ease-in-out, box-shadow .4s ease-in-out, transform .2s ease; white-space: nowrap; }
 .nav-cta:hover, .nav-mobile-contact:hover { transform: translateY(-1px); background: #684832; color: white; box-shadow: 0 6px 16px rgb(66 45 30 / 16%); }
+.site-nav:not(.site-nav-scrolled) .brand-mark { border-color: rgb(255 255 255 / 82%); color: white; }
+.site-nav:not(.site-nav-scrolled) .brand-period { color: white; }
+.site-nav:not(.site-nav-scrolled) .nav-links a { color: rgb(255 255 255 / 94%); }
+.site-nav:not(.site-nav-scrolled) .nav-links a:hover, .site-nav:not(.site-nav-scrolled) .nav-links a.nav-active { color: white; }
+.site-nav:not(.site-nav-scrolled) .nav-cta { border-color: rgb(255 255 255 / 62%); background: transparent; color: white; box-shadow: none; }
+.site-nav:not(.site-nav-scrolled) .nav-cta:hover { border-color: rgb(255 255 255 / 88%); background: rgb(255 255 255 / 12%); color: white; box-shadow: none; }
 .nav-cta svg, .nav-mobile-contact svg { width: 14px; height: 14px; }
 .nav-mobile-contact, .menu-toggle { display: none; }
 
@@ -393,7 +400,8 @@ html.motion-ready [data-reveal].is-visible .decision-card:nth-child(4) { animati
   .brand { gap: 10px; font-size: 22px; font-weight: 600; }
   .brand-mark { width: 32px; height: 32px; }
   .nav-cta { display: none; }
-  .menu-toggle { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgb(121 84 61 / 14%); border-radius: 50%; background: rgb(255 255 255 / 54%); color: var(--foreground); }
+  .menu-toggle { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgb(121 84 61 / 14%); border-radius: 50%; background: rgb(255 255 255 / 54%); color: var(--foreground); transition: color .4s ease-in-out, background-color .4s ease-in-out, border-color .4s ease-in-out; }
+  .site-nav:not(.site-nav-scrolled) .menu-toggle { border-color: rgb(255 255 255 / 58%); background: transparent; color: white; }
   .menu-toggle svg { width: 18px; height: 18px; }
   .nav-links { position: absolute; top: calc(100% + 9px); right: 0; left: 0; display: flex; visibility: hidden; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 10px 20px 19px; border: 1px solid var(--border); border-radius: var(--radius-card); background: rgb(250 248 243 / 98%); color: var(--foreground); box-shadow: var(--shadow-soft); opacity: 0; pointer-events: none; transform: translateY(-8px); transition: opacity .25s ease, transform .25s ease, visibility .25s; }
   .nav-links-open { visibility: visible; opacity: 1; pointer-events: auto; transform: translateY(0); }

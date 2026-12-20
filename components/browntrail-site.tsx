@@ -25,7 +25,7 @@ export function BrowntrailSite() {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const updateNav = () => {
-      setNavScrolled(window.scrollY > 24)
+      setNavScrolled(window.scrollY > 60)
       if (!prefersReducedMotion) {
         document.documentElement.style.setProperty("--hero-parallax", `${Math.min(window.scrollY * 0.12, 70)}px`)
       }
