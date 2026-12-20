@@ -5,8 +5,6 @@ import { inquiryOptions, type ContactFieldErrors } from "@/lib/contact-validatio
 
 type ContactProps = {
   inquiry: string
-  formMessage: string
-  formStatus: "success" | "error" | ""
   isSubmitting: boolean
   fieldErrors: ContactFieldErrors
   onInquiryChange: (value: string) => void
@@ -17,8 +15,6 @@ type ContactProps = {
 
 export function Contact({
   inquiry,
-  formMessage,
-  formStatus,
   isSubmitting,
   fieldErrors,
   onInquiryChange,
@@ -39,8 +35,7 @@ export function Contact({
         <label htmlFor="contact-inquiry">What would you like to talk about?<select id="contact-inquiry" name="inquiry" required value={inquiry} aria-invalid={Boolean(fieldErrors.inquiry)} aria-describedby={fieldErrors.inquiry ? "contact-inquiry-error" : undefined} onInvalid={() => onFieldError("inquiry", "Please select an inquiry type.")} onChange={(event) => { onInquiryChange(event.target.value); onFieldChange("inquiry") }}>{inquiryOptions.map((option) => <option key={option}>{option}</option>)}</select>{fieldErrors.inquiry && <span className="field-error" id="contact-inquiry-error">{fieldErrors.inquiry}</span>}</label>
         <label htmlFor="contact-message">Your message<textarea id="contact-message" name="message" required minLength={10} maxLength={5000} rows={4} placeholder="Tell us a little about it…" aria-invalid={Boolean(fieldErrors.message)} aria-describedby={fieldErrors.message ? "contact-message-error" : undefined} onInvalid={(event) => onFieldError("message", event.currentTarget.validity.valueMissing ? "Please enter your message." : "Please add a little more detail (at least 10 characters).")} onChange={() => onFieldChange("message")}/>{fieldErrors.message && <span className="field-error" id="contact-message-error">{fieldErrors.message}</span>}</label>
         <label className="consent"><input type="checkbox" name="consent" required aria-invalid={Boolean(fieldErrors.consent)} aria-describedby={fieldErrors.consent ? "contact-consent-error" : undefined} onInvalid={() => onFieldError("consent", "Please agree to be contacted about your inquiry.")} onChange={() => onFieldChange("consent")}/><span>I agree to be contacted about this inquiry.</span>{fieldErrors.consent && <span className="field-error" id="contact-consent-error">{fieldErrors.consent}</span>}</label>
-        <button className="button button-dark submit-button" type="submit" disabled={isSubmitting}>{isSubmitting ? <><LoaderCircle className="submit-spinner" aria-hidden="true"/> Sending...</> : <>Send message <ArrowRight aria-hidden="true"/></>}</button>
-        <p className="form-note" data-status={formStatus} role="status" aria-live="polite">{formMessage}</p>
+        <button className="button button-dark submit-button" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>{isSubmitting ? <><LoaderCircle className="submit-spinner" aria-hidden="true"/> Sending...</> : <>Send message <ArrowRight aria-hidden="true"/></>}</button>
       </form>
     </section>
   )

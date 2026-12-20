@@ -1,10 +1,11 @@
 "use client"
 
-import { useEffect, useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import { About } from "./sections/about"
 import { Agents } from "./sections/agents"
 import { Closing } from "./sections/closing"
 import { Contact } from "./sections/contact"
+import { ContactToast, type ContactToastMessage } from "./sections/contact-toast"
 import { Decisions } from "./sections/decisions"
 import { Faq } from "./sections/faq"
 import { Footer } from "./sections/footer"
@@ -20,11 +21,12 @@ export function BrowntrailSite() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("home")
   const [inquiry, setInquiry] = useState("General inquiry")
-  const [formMessage, setFormMessage] = useState("")
-  const [formStatus, setFormStatus] = useState<"success" | "error" | "">("")
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({})
+  const [toast, setToast] = useState<ContactToastMessage | null>(null)
   const [navScrolled, setNavScrolled] = useState(false)
+  const isSubmittingRef = useRef(false)
+  const toastIdRef = useRef(0)
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -68,13 +70,13 @@ export function BrowntrailSite() {
 
   const submitContact = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (isSubmitting) return
+    if (isSubmittingRef.current) return
 
     const form = event.currentTarget
     const data = new FormData(form)
+    isSubmittingRef.current = true
     setIsSubmitting(true)
-    setFormMessage("")
-    setFormStatus("")
+    setToast(null)
     setFieldErrors({})
 
     try {
@@ -98,19 +100,32 @@ export function BrowntrailSite() {
 
       if (!response.ok) {
         if (result.fieldErrors) setFieldErrors(result.fieldErrors)
-        setFormMessage(result.message || "We couldn’t send your message. Please try again.")
-        setFormStatus("error")
+        setToast({
+          id: ++toastIdRef.current,
+          type: "error",
+          title: "Message not sent",
+          description: result.message || "We couldn’t send your message. Please try again.",
+        })
         return
       }
 
       form.reset()
       setInquiry("General inquiry")
-      setFormMessage("Thank you for reaching out. Our team will get back to you shortly.")
-      setFormStatus("success")
+      setToast({
+        id: ++toastIdRef.current,
+        type: "success",
+        title: "Message sent successfully!",
+        description: "Thank you for reaching out. Our team will get back to you shortly.",
+      })
     } catch {
-      setFormMessage("We couldn’t send your message. Please check your connection and try again.")
-      setFormStatus("error")
+      setToast({
+        id: ++toastIdRef.current,
+        type: "error",
+        title: "Message not sent",
+        description: "We couldn’t send your message. Please check your connection and try again.",
+      })
     } finally {
+      isSubmittingRef.current = false
       setIsSubmitting(false)
     }
   }
@@ -122,20 +137,21 @@ export function BrowntrailSite() {
       delete next[field]
       return next
     })
-    if (formStatus) {
-      setFormMessage("")
-      setFormStatus("")
-    }
   }
 
   const setContactFieldError = (field: keyof ContactFieldErrors, message: string) => {
     setFieldErrors((current) => ({ ...current, [field]: message }))
-    setFormMessage("Please review the highlighted fields.")
-    setFormStatus("error")
   }
 
   return (
     <main className="site-shell">
+      {toast && (
+        <ContactToast
+          key={toast.id}
+          message={toast}
+          onDismiss={(id) => setToast((current) => current?.id === id ? null : current)}
+        />
+      )}
       <SiteNav
         menuOpen={menuOpen}
         activeSection={activeSection}
@@ -156,8 +172,6 @@ export function BrowntrailSite() {
       <Closing />
       <Contact
         inquiry={inquiry}
-        formMessage={formMessage}
-        formStatus={formStatus}
         isSubmitting={isSubmitting}
         fieldErrors={fieldErrors}
         onInquiryChange={setInquiry}
