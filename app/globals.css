@@ -149,24 +149,15 @@ button, a, summary, input, textarea, select { -webkit-tap-highlight-color: trans
 .interest-chip { padding: 8px 14px; border: 1px solid rgb(121 84 61 / 9%); border-radius: var(--radius-pill); background: #f3efe8; color: #625a52; font-size: 13px; line-height: 1.4; }
 .stay-card { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 .stay-card .decision-text { grid-column: 2; grid-row: 1; }
-.stay-map { position: relative; grid-column: 1; grid-row: 1; min-height: 360px; overflow: hidden; border-radius: var(--radius-media); background-color: #eee9e0; }
-.map-grid { position: absolute; inset: 0; opacity: .7; background-image: linear-gradient(33deg, transparent 44%, #cfc5b7 45%, #cfc5b7 46%, transparent 47%), linear-gradient(145deg, transparent 54%, #cfc5b7 55%, #cfc5b7 56%, transparent 57%), linear-gradient(90deg, transparent 45%, #d8cfc2 46%, #d8cfc2 47%, transparent 48%); background-size: 110px 92px, 145px 110px, 90px 100%; }
-.map-road { position: absolute; height: 11px; border: 2px solid var(--background); border-right: 0; border-left: 0; background: #d7c7b3; }
-.map-road-one { top: 46%; left: -8%; width: 116%; transform: rotate(-15deg); }
-.map-road-two { top: 49%; left: 15%; width: 82%; transform: rotate(47deg); }
-.map-ring { position: absolute; top: 17%; left: 35%; width: 175px; height: 175px; border: 1px solid rgb(121 84 61 / 30%); border-radius: 50%; background: rgb(220 203 182 / 24%); }
-.stay-pulse { position: absolute; top: 36%; left: 49%; width: 40px; height: 40px; border: 1px solid rgb(121 84 61 / 72%); border-radius: 50%; background: rgb(220 203 182 / 38%); box-shadow: 0 0 0 8px rgb(121 84 61 / 6%); animation: pulse 3.5s ease-out infinite; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 14px rgb(121 84 61 / 2%); } }
-.map-pin { position: absolute; z-index: 2; display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: var(--background); color: var(--brand); }
-.map-pin svg { width: 14px; height: 14px; }
-.pin-one { top: 17%; left: 21%; }
-.pin-two { top: 68%; left: 72%; }
-.pin-three { top: 26%; right: 14%; }
-.map-label { position: absolute; z-index: 3; top: 38%; left: 38%; display: flex; flex-direction: column; gap: 4px; padding: 13px 15px; border-radius: var(--radius-control); background: var(--surface); box-shadow: var(--shadow-soft); }
-.map-label small { color: var(--muted); font-size: 6px; letter-spacing: .1em; }
-.map-label strong { font-size: 11px; font-weight: 600; }
-.map-label span { color: var(--muted); font-size: 8px; }
-.map-caption { position: absolute; right: 10px; bottom: 9px; color: var(--muted); font-size: 8px; }
+.stay-map { position: relative; grid-column: 1; grid-row: 1; min-height: 360px; overflow: hidden; border-radius: 32px; background-color: #eee9e0; }
+.stay-map-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.map-label { position: absolute; z-index: 3; top: 14px; left: 14px; display: flex; flex-direction: column; gap: 5px; padding: 14px 16px; border-radius: var(--radius-control); background: var(--surface); box-shadow: var(--shadow-soft); pointer-events: none; }
+.map-label small { color: var(--muted); font-size: 8px; font-weight: 600; letter-spacing: .09em; }
+.map-label strong { font-size: 14px; font-weight: 600; }
+.map-label span { color: var(--muted); font-size: 10px; }
+.map-label em { margin-top: 2px; color: var(--brand); font-size: 8px; font-style: normal; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.map-attribution { position: absolute; z-index: 4; bottom: 12px; left: 12px; padding: 6px 9px; border: 1px solid rgb(121 84 61 / 10%); border-radius: 8px; background: rgb(255 253 249 / 94%); color: #625a52; font-size: 9px; line-height: 1.4; }
+.map-attribution:hover { color: var(--brand); }
 .hotel-card { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
 .hotel-photo { position: relative; grid-column: 1; grid-row: 1; height: clamp(335px, 38vw, 470px); overflow: hidden; border-radius: var(--radius-media); }
 .hotel-photo > img { width: 100%; height: 100%; object-fit: cover; }
@@ -446,8 +437,7 @@ html.motion-ready [data-reveal].is-visible .decision-card:nth-child(4) { animati
   .interest-chips { gap: 10px; }
   .interest-chip { padding: 8px 13px; font-size: 13px; }
   .stay-map { order: 2; min-height: 280px; }
-  .map-ring { left: 32%; width: 160px; height: 160px; }
-  .map-label { left: 34%; }
+  .map-label { top: 12px; left: 12px; }
   .hotel-photo { order: 1; height: 260px; }
   .hotel-copy { order: 2; padding: 5px 0 0; }
   .price-visual { order: 2; padding: 16px 15px 0; }
