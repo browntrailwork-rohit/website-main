@@ -252,18 +252,64 @@ button, a, summary, input, textarea, select { -webkit-tap-highlight-color: trans
 .partners-copy h2 { margin: 0 0 18px; font-size: clamp(48px, 5.2vw, 68px); font-weight: 400; letter-spacing: -.055em; line-height: 1.04; }
 .partners-copy h2 span { color: var(--brand); }
 .partners-copy > p { max-width: 430px; margin: 0 0 25px; color: var(--muted); font-size: 12px; line-height: 1.85; }
-.ecosystem { position: relative; display: grid; height: 390px; place-items: center; }
-.ecosystem-orbit { position: absolute; border: 1px solid rgb(121 84 61 / 23%); border-radius: 50%; }
-.orbit-one { width: 245px; height: 245px; }
-.orbit-two { width: 340px; height: 340px; border-style: dashed; }
-.ecosystem-center { position: relative; z-index: 1; display: flex; width: 105px; height: 105px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--sand); border-radius: 50%; background: var(--background); font-size: 12px; font-weight: 700; letter-spacing: -.05em; }
-.ecosystem-center .brand-mark { width: 28px; height: 28px; }
-.ecosystem-label { position: absolute; z-index: 2; padding: 10px 14px; border: 1px solid rgb(121 84 61 / 14%); border-radius: var(--radius-pill); background: var(--surface); box-shadow: 0 6px 18px rgb(57 43 31 / 5%); font-size: 8px; font-weight: 500; }
-.ecosystem-a { top: 20px; left: 50%; transform: translateX(-50%); }
-.ecosystem-b { top: 48%; right: 0; }
-.ecosystem-c { bottom: 22px; left: 50%; transform: translateX(-50%); }
-.ecosystem-d { top: 48%; left: 0; }
-.ecosystem-caption { position: absolute; right: 0; bottom: 0; color: var(--muted); font-size: 8px; }
+.ecosystem { position: relative; width: min(100%, 620px); aspect-ratio: 600 / 440; justify-self: center; isolation: isolate; }
+.ecosystem-svg, .ecosystem-glow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ecosystem-svg { z-index: 0; overflow: visible; }
+.ecosystem-orbit { fill: none; stroke: rgb(121 84 61 / 15%); stroke-width: 1; }
+.ecosystem-orbit-inner { stroke-dasharray: 2 7; stroke: rgb(121 84 61 / 12%); }
+.ecosystem-connection { fill: none; stroke: rgb(121 84 61 / 26%); stroke-width: 1.2; transition: stroke .35s ease, stroke-width .35s ease; }
+.ecosystem-particle { fill: #a37c60; opacity: 0; animation-play-state: paused; transform-box: fill-box; transform-origin: center; }
+.particle--north { animation: particle-north 7.5s 0s infinite ease-in-out; }
+.particle--east { animation: particle-east 8.5s 1.1s infinite ease-in-out; }
+.particle--south { animation: particle-south 8s 2s infinite ease-in-out; }
+.particle--west { animation: particle-west 7s 3s infinite ease-in-out; }
+.ecosystem-orbit-dot { fill: #9c7658; transform-box: view-box; transform-origin: 50% 50%; animation-play-state: paused; }
+.orbit-dot-outer { animation: orbit-drift 52s linear infinite; }
+.orbit-dot-inner { fill: #c3a78d; animation: orbit-drift 38s linear infinite reverse; }
+.ecosystem.is-active .ecosystem-particle, .ecosystem.is-active .ecosystem-orbit-dot { animation-play-state: running; }
+.ecosystem-glow { z-index: 0; inset: 50% auto auto 50%; width: 50%; height: 68%; border-radius: 50%; background: radial-gradient(ellipse, rgb(220 203 182 / 33%) 0%, rgb(220 203 182 / 13%) 43%, transparent 76%); transform: translate(-50%, -50%); }
+.ecosystem-center { position: absolute; z-index: 2; top: 50%; left: 50%; display: flex; width: clamp(100px, 20%, 124px); aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; gap: 9px; border: 1px solid rgb(121 84 61 / 20%); border-radius: 50%; background: var(--surface); box-shadow: 0 12px 38px rgb(57 43 31 / 10%), inset 0 0 0 7px rgb(255 255 255 / 62%); font-size: 13px; font-weight: 700; letter-spacing: -.045em; transform: translate(-50%, -50%); }
+.ecosystem-center .brand-mark { width: 34px; height: 34px; border-color: rgb(121 84 61 / 28%); }
+.ecosystem-center .brand-mark svg { width: 17px; height: 17px; }
+.ecosystem-pulse { position: absolute; z-index: 0; inset: -10px; border: 1px solid rgb(121 84 61 / 20%); border-radius: 50%; opacity: 0; animation: ecosystem-pulse 5.2s ease-out infinite; animation-play-state: paused; }
+.pulse-two { animation-delay: 2.6s; }
+.ecosystem.is-active .ecosystem-pulse { animation-play-state: running; }
+.ecosystem-center .brand-mark, .ecosystem-center strong { position: relative; z-index: 1; }
+.ecosystem-node { position: absolute; z-index: 2; display: flex; min-height: 54px; align-items: center; justify-content: center; padding: 0 17px; border: 1px solid rgb(121 84 61 / 16%); border-radius: var(--radius-pill); background: var(--surface); box-shadow: 0 8px 22px rgb(57 43 31 / 6%); color: var(--foreground); font-size: clamp(11px, 1.05vw, 13px); font-weight: 550; white-space: nowrap; transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .35s ease; }
+.ecosystem-node-north { top: 0; left: 50%; transform: translateX(-50%); }
+.ecosystem-node-east { top: 50%; right: 0; transform: translateY(-50%); }
+.ecosystem-node-south { bottom: 0; left: 50%; transform: translateX(-50%); }
+.ecosystem-node-west { top: 50%; left: 0; transform: translateY(-50%); }
+.ecosystem-node-content { display: inline-flex; align-items: center; gap: 10px; }
+.ecosystem-node-content svg { width: 17px; height: 17px; flex: 0 0 auto; color: var(--brand); stroke-width: 1.7; }
+.ecosystem.is-active .ecosystem-node-content { animation: ecosystem-node-arrive .75s both cubic-bezier(.22,1,.36,1); }
+.ecosystem.is-active .ecosystem-node-east .ecosystem-node-content { animation-delay: .16s; }
+.ecosystem.is-active .ecosystem-node-south .ecosystem-node-content { animation-delay: .32s; }
+.ecosystem.is-active .ecosystem-node-west .ecosystem-node-content { animation-delay: .48s; }
+.ecosystem:has(.ecosystem-node-north:hover) .ecosystem-node-north,
+.ecosystem:has(.ecosystem-node-north:hover) .connection--north,
+.ecosystem:has(.ecosystem-node-east:hover) .ecosystem-node-east,
+.ecosystem:has(.ecosystem-node-east:hover) .connection--east,
+.ecosystem:has(.ecosystem-node-south:hover) .ecosystem-node-south,
+.ecosystem:has(.ecosystem-node-south:hover) .connection--south,
+.ecosystem:has(.ecosystem-node-west:hover) .ecosystem-node-west,
+.ecosystem:has(.ecosystem-node-west:hover) .connection--west { border-color: rgb(121 84 61 / 38%); box-shadow: 0 12px 28px rgb(57 43 31 / 11%); }
+.ecosystem:has(.ecosystem-node-north:hover) .ecosystem-node-north { transform: translateX(-50%) scale(1.035); }
+.ecosystem:has(.ecosystem-node-east:hover) .ecosystem-node-east { transform: translateY(-50%) scale(1.035); }
+.ecosystem:has(.ecosystem-node-south:hover) .ecosystem-node-south { transform: translateX(-50%) scale(1.035); }
+.ecosystem:has(.ecosystem-node-west:hover) .ecosystem-node-west { transform: translateY(-50%) scale(1.035); }
+.ecosystem:has(.ecosystem-node-north:hover) .connection--north,
+.ecosystem:has(.ecosystem-node-east:hover) .connection--east,
+.ecosystem:has(.ecosystem-node-south:hover) .connection--south,
+.ecosystem:has(.ecosystem-node-west:hover) .connection--west { stroke: var(--brand); stroke-width: 2; }
+.ecosystem-caption { position: absolute; right: 0; bottom: -20px; color: var(--muted); font-size: 10px; letter-spacing: .01em; }
+@keyframes ecosystem-pulse { 0% { opacity: .48; transform: scale(.9); } 75%, 100% { opacity: 0; transform: scale(1.32); } }
+@keyframes ecosystem-node-arrive { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes orbit-drift { to { transform: rotate(360deg); } }
+@keyframes particle-north { 0%, 8% { opacity: 0; transform: translateY(0); } 20%, 74% { opacity: .9; } 92%, 100% { opacity: 0; transform: translateY(-84px); } }
+@keyframes particle-east { 0%, 8% { opacity: 0; transform: translateX(0); } 20%, 74% { opacity: .9; } 92%, 100% { opacity: 0; transform: translateX(84px); } }
+@keyframes particle-south { 0%, 8% { opacity: 0; transform: translateY(0); } 20%, 74% { opacity: .9; } 92%, 100% { opacity: 0; transform: translateY(84px); } }
+@keyframes particle-west { 0%, 8% { opacity: 0; transform: translateX(0); } 20%, 74% { opacity: .9; } 92%, 100% { opacity: 0; transform: translateX(-84px); } }
 .roadmap { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); gap: 20px; padding-top: 23px; border-top: 1px solid var(--border); }
 .roadmap-intro > span, .roadmap article > span { color: var(--brand); font-size: 8px; font-weight: 600; letter-spacing: .13em; }
 .roadmap-intro p { max-width: 205px; margin: 9px 0 0; color: var(--muted); font-size: 9px; line-height: 1.65; }
@@ -478,14 +524,11 @@ html.motion-ready [data-reveal].is-visible .decision-card:nth-child(4) { animati
   .partners-layout { grid-template-columns: 1fr; gap: 10px; padding: 23px 0 35px; }
   .partners-copy h2 { font-size: 54px; }
   .partners-copy > p { font-size: 11px; }
-  .ecosystem { height: 330px; }
-  .orbit-one { width: 205px; height: 205px; }
-  .orbit-two { width: 285px; height: 285px; }
-  .ecosystem-label { padding: 8px 9px; font-size: 7px; }
-  .ecosystem-a { top: 4px; }
-  .ecosystem-c { bottom: 11px; }
-  .ecosystem-d { left: -2px; }
-  .ecosystem-b { right: -2px; }
+  .ecosystem { width: min(100%, 560px); }
+  .ecosystem-node { min-height: 46px; padding: 0 12px; font-size: clamp(10px, 2.7vw, 12px); }
+  .ecosystem-node-content { gap: 8px; }
+  .ecosystem-node-content svg { width: 15px; height: 15px; }
+  .ecosystem-caption { bottom: -17px; font-size: 9px; }
   .roadmap { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
   .roadmap-intro p, .roadmap article p { font-size: 8px; }
   .faq { grid-template-columns: 1fr; gap: 28px; padding-top: 90px; padding-bottom: 96px; }
@@ -559,4 +602,6 @@ html.motion-ready [data-reveal].is-visible .decision-card:nth-child(4) { animati
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .hero-image { transform: none !important; }
   html.motion-ready [data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+  .ecosystem-node-content, .ecosystem-particle, .ecosystem-orbit-dot, .ecosystem-pulse { animation: none !important; animation-delay: 0s !important; }
+  .ecosystem-particle, .ecosystem-pulse { display: none; }
 }
