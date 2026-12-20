@@ -1,4 +1,4 @@
-import { Compass, Mail, Phone } from "lucide-react"
+import { ArrowUp, Compass, Mail, Phone } from "lucide-react"
 
 type FooterProps = {
   homePath?: string
@@ -27,7 +27,7 @@ export function Footer({ homePath = "" }: FooterProps) {
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms-and-conditions">Terms &amp; Conditions</a>
         </nav>
-        <a href={`${homePath}#home`}>Back to top ↑</a>
+        <a className="footer-top-link" href={`${homePath}#home`}><ArrowUp aria-hidden="true" /><span>Back to top</span></a>
       </div>
     </footer>
   )

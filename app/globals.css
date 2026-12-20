@@ -126,11 +126,12 @@ button, a, summary, input, textarea, select { -webkit-tap-highlight-color: trans
 .decision-card:first-child { border-top: 0; }
 .decision-number { color: var(--brand); font-size: 9px; font-weight: 600; letter-spacing: .13em; }
 .decision-text { position: relative; z-index: 2; padding: 10px 0; }
-.decision-text h3, .hotel-copy h3 { margin: 15px 0 13px; font-size: clamp(42px, 4.5vw, 60px); font-weight: 400; letter-spacing: -.055em; line-height: 1.02; }
-.decision-text p, .hotel-copy p { max-width: 350px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
-.see-card { grid-template-rows: minmax(0, 1fr) auto; }
-.see-card .decision-text { grid-column: 1; grid-row: 1; }
-.attraction-stack { position: relative; grid-column: 2; grid-row: 1 / span 2; height: clamp(340px, 39vw, 500px); }
+.decision-text h3, .hotel-copy h3 { margin: 15px 0 13px; font-size: clamp(42px, 4.5vw, 60px); font-weight: 400; letter-spacing: -.045em; line-height: 1.08; }
+.decision-text p, .hotel-copy p { max-width: 350px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.see-card { grid-template-rows: minmax(0, 1fr); }
+.see-card .decision-copy { display: flex; min-width: 0; flex-direction: column; gap: 18px; grid-column: 1; grid-row: 1; }
+.see-card .decision-text { position: static; }
+.attraction-stack { position: relative; grid-column: 2; grid-row: 1; height: clamp(340px, 39vw, 500px); }
 .attraction-photo { position: absolute; inset: 0 0 0 8%; overflow: hidden; border-radius: var(--radius-media); }
 .attraction-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 .attraction-stack:hover .attraction-photo img { transform: scale(1.025); }
@@ -142,8 +143,10 @@ button, a, summary, input, textarea, select { -webkit-tap-highlight-color: trans
 .recommendation-float small, .match-card small { color: var(--muted); font-size: 7px; letter-spacing: .08em; }
 .recommendation-float strong, .match-card strong { font-size: 10px; font-weight: 600; }
 .duration { align-self: flex-start; color: var(--brand); font-size: 9px; }
-.interest-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; grid-column: 1; grid-row: 2; color: var(--muted); font-size: 9px; }
-.interest-chip { padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-pill); color: #625a52; font-size: 8px; }
+.interest-row { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; color: var(--muted); }
+.interest-label { font-size: 12px; line-height: 1.4; }
+.interest-chips { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.interest-chip { padding: 8px 14px; border: 1px solid rgb(121 84 61 / 9%); border-radius: var(--radius-pill); background: #f3efe8; color: #625a52; font-size: 13px; line-height: 1.4; }
 .stay-card { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 .stay-card .decision-text { grid-column: 2; grid-row: 1; }
 .stay-map { position: relative; grid-column: 1; grid-row: 1; min-height: 360px; overflow: hidden; border-radius: var(--radius-media); background-color: #eee9e0; }
@@ -331,10 +334,13 @@ button, a, summary, input, textarea, select { -webkit-tap-highlight-color: trans
 .footer-nav a { display: inline-flex; align-items: center; gap: 6px; color: #e4ded7; font-size: 10px; transition: color .2s ease; }
 .footer-nav a:hover { color: var(--sand); }
 .footer-nav a svg { width: 13px; height: 13px; }
-.footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 12%); color: #c0b7ad; font-size: 8px; }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 12%); color: #c0b7ad; font-size: 11px; }
 .footer-bottom a { color: white; }
 .footer-legal-links { display: flex; flex-wrap: wrap; gap: 18px; }
 .footer-legal-links a { white-space: nowrap; }
+.footer-top-link { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 0 17px; border: 1px solid rgb(255 255 255 / 24%); border-radius: var(--radius-pill); font-size: 14px; line-height: 1; white-space: nowrap; transition: background-color .25s ease, border-color .25s ease, transform .25s ease; }
+.footer-top-link:hover { transform: translateY(-1px); border-color: rgb(255 255 255 / 44%); background: rgb(255 255 255 / 8%); }
+.footer-top-link svg { width: 16px; height: 16px; flex: 0 0 auto; }
 .footer-contact-link { max-width: 100%; overflow-wrap: anywhere; }
 .footer-contact-link svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--sand); transition: transform .2s ease; }
 .footer-contact-link:hover svg { transform: translateX(2px); }
@@ -430,13 +436,15 @@ html.motion-ready [data-reveal].is-visible .decision-card:nth-child(4) { animati
   .section-heading-row > p { max-width: 350px; margin-top: 14px; font-size: 11px; }
   .decision-card { display: flex; min-height: 0; flex-direction: column; align-items: stretch; gap: 23px; padding: 34px 0 40px; }
   .decision-text { padding: 0; }
+  .see-card .decision-copy { gap: 26px; }
   .decision-text h3, .hotel-copy h3 { margin: 10px 0 9px; font-size: clamp(38px, 8.5vw, 51px); }
-  .decision-text p, .hotel-copy p { font-size: 11px; }
+  .decision-text p, .hotel-copy p { font-size: 13px; }
   .attraction-stack { order: 2; height: 280px; }
   .attraction-photo { inset: 0 0 0 5%; }
   .recommendation-float { bottom: 14px; padding: 10px; }
-  .interest-row { order: 3; gap: 5px; font-size: 8px; }
-  .interest-chip { padding: 5px 7px; font-size: 7px; }
+  .interest-label { font-size: 12px; }
+  .interest-chips { gap: 10px; }
+  .interest-chip { padding: 8px 13px; font-size: 13px; }
   .stay-map { order: 2; min-height: 280px; }
   .map-ring { left: 32%; width: 160px; height: 160px; }
   .map-label { left: 34%; }
@@ -512,7 +520,8 @@ html.motion-ready [data-reveal].is-visible .decision-card:nth-child(4) { animati
   .footer-main { flex-direction: column; gap: 34px; padding-bottom: 30px; }
   .footer-nav { grid-template-columns: 1fr 1fr; gap: 27px 15px; }
   .footer-nav > div:last-child { grid-column: span 2; }
-  .footer-bottom { flex-wrap: wrap; font-size: 7px; }
+  .footer-bottom { flex-wrap: wrap; gap: 14px; font-size: 10px; }
+  .footer-bottom > span { flex-basis: 100%; }
   .footer-legal-links { gap: 12px; }
   .legal-main { padding-top: 68px; }
   .legal-hero { padding-top: 28px; padding-bottom: 45px; }
