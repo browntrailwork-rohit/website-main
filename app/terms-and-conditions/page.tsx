@@ -26,7 +26,7 @@ const sections: LegalSection[] = [
   {
     id: "terms-website-use",
     title: "Website Use",
-    content: <p>This website is provided for information, product awareness, and business inquiries. It does not create an account, accept payment, or make hotel or travel reservations. The contact form is currently not connected to a submission service and displays a notice that submissions have not been sent. You can instead contact Browntrail using the email or telephone details on the site.</p>,
+    content: <p>This website is provided for information, product awareness, and business inquiries. It does not create an account, accept payment, or make hotel or travel reservations. The contact form submits inquiries to Browntrail; please do not include passwords, payment details, government identification, or other sensitive information in a message.</p>,
   },
   {
     id: "terms-responsibilities",

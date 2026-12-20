@@ -23,7 +23,7 @@ const sections: LegalSection[] = [
     title: "Information We Collect",
     content: <>
       <h3>Information you provide</h3>
-      <p>The website has an enquiry form with fields for your name, email address, optional company, inquiry type, message, and contact consent. The form is currently not connected to a submission service: submitting it displays a notice that the message has not been sent. The website does not currently receive or store the form contents through that form.</p>
+      <p>If you submit the enquiry form, Browntrail receives your name, email address, optional company, inquiry type, message, and contact consent. The enquiry is stored in Airtable and a transactional notification containing the enquiry is sent through Brevo to Browntrail's designated business recipients. Your email address is used as the reply-to address so the team can respond to you.</p>
       <p>If you contact us by email or telephone, we may receive the contact details and information you choose to share in that communication. The website does not ask for payment-card, passport, or government identification details.</p>
       <h3>Technical and usage information</h3>
       <p>The production website includes Vercel Analytics. Analytics and website-delivery infrastructure may process technical or page-usage information. The exact data fields, settings, and retention depend on the deployed provider configuration and should be confirmed before publication.</p>
@@ -40,7 +40,7 @@ const sections: LegalSection[] = [
         <li>Understand production website usage through the analytics integration.</li>
         <li>Protect the website and meet applicable legal obligations.</li>
       </ul>
-      <p>The current enquiry form does not transmit submissions, and this website has no booking, payment, or account workflow.</p>
+      <p>Enquiry form information is used to respond to your inquiry and is not used to subscribe you to promotional messages. This website has no booking, payment, or account workflow.</p>
     </>,
   },
   {
@@ -55,15 +55,16 @@ const sections: LegalSection[] = [
     id: "privacy-third-parties",
     title: "Third-Party Services",
     content: <>
-      <p>Vercel Analytics is included in the production website. The website also provides email and telephone links; choosing either opens the communication application configured on your device, and that communication may be handled by the providers you use.</p>
-      <p>The current marketing website does not include a booking, payment, or customer-relationship-management integration. Any third-party services used outside this website have their own terms and privacy practices.</p>
+      <p>Enquiry form submissions are processed by Airtable for storage and Brevo for transactional email notifications. Vercel provides website hosting and analytics. Each provider may process information under its own terms, privacy notices, and configured retention settings.</p>
+      <p>The marketing website does not include a booking or payment workflow. It also provides email and telephone links; choosing either opens the communication application configured on your device.</p>
     </>,
   },
   {
     id: "privacy-sharing",
     title: "Information Sharing",
     content: <>
-      <p>The enquiry form currently does not send its entries to Browntrail. If you contact us directly, your communication will pass through the providers involved in sending and receiving it. The specific email and telephone service providers and their retention settings are not identified on this website.</p>
+      <p>Enquiry form information is shared with Airtable to store and manage the enquiry and with Brevo to deliver a notification to Browntrail's designated business recipients. The notification includes the submitted details and uses your email address as its reply-to address. The providers involved may process information in accordance with their own terms and privacy practices.</p>
+      <p>If you contact us by email or telephone, your communication will pass through the providers involved in sending and receiving it.</p>
       <p>Information may also be disclosed where required by law or where necessary to address a security or legal issue, subject to applicable law.</p>
     </>,
   },
@@ -79,7 +80,7 @@ const sections: LegalSection[] = [
     id: "privacy-retention",
     title: "Data Retention",
     content: <>
-      <p>Because the enquiry form is not connected to a submission service, this website does not store form submissions. A retention period for messages received through direct email or telephone has not been specified here and should be confirmed before publication. Analytics retention is subject to the deployed provider settings, which should also be reviewed.</p>
+      <p>Enquiry records are retained in Airtable, and notification data may be retained by Brevo, according to the account settings and retention practices configured with those providers. Browntrail has not specified a retention period on this page; the applicable retention settings should be confirmed and reviewed. Messages received through direct email or telephone may also be retained by the providers involved. Analytics retention depends on the deployed provider configuration.</p>
     </>,
   },
   {
