@@ -3,6 +3,7 @@ import { ArrowRight, Compass, Menu, X } from "lucide-react"
 type SiteNavProps = {
   menuOpen: boolean
   activeSection: string
+  scrolled: boolean
   onToggleMenu: () => void
   onCloseMenu: () => void
 }
@@ -15,9 +16,9 @@ const navItems = [
   ["Partners", "partners"],
 ]
 
-export function SiteNav({ menuOpen, activeSection, onToggleMenu, onCloseMenu }: SiteNavProps) {
+export function SiteNav({ menuOpen, activeSection, scrolled, onToggleMenu, onCloseMenu }: SiteNavProps) {
   return (
-    <nav className="site-nav" aria-label="Main navigation">
+    <nav className={`site-nav${scrolled ? " site-nav-scrolled" : ""}`} aria-label="Main navigation">
       <a className="brand" href="#home" aria-label="Browntrail home" onClick={onCloseMenu}>
         <span className="brand-mark"><Compass aria-hidden="true" /></span><span>browntrail<span className="brand-period">.</span></span>
       </a>

@@ -6,7 +6,6 @@ import { Agents } from "./sections/agents"
 import { Closing } from "./sections/closing"
 import { Contact } from "./sections/contact"
 import { Decisions } from "./sections/decisions"
-import { Destinations } from "./sections/destinations"
 import { Faq } from "./sections/faq"
 import { Footer } from "./sections/footer"
 import { Home } from "./sections/home"
@@ -21,15 +20,23 @@ export function BrowntrailSite() {
   const [activeSection, setActiveSection] = useState("home")
   const [inquiry, setInquiry] = useState("General inquiry")
   const [formMessage, setFormMessage] = useState("")
+  const [navScrolled, setNavScrolled] = useState(false)
 
   useEffect(() => {
+    const updateNav = () => setNavScrolled(window.scrollY > 24)
+    updateNav()
+    window.addEventListener("scroll", updateNav, { passive: true })
+
     const sections = document.querySelectorAll<HTMLElement>("main section[id], main header[id]")
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
       if (visible) setActiveSection(visible.target.id)
     }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.2, 0.5] })
     sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    return () => {
+      window.removeEventListener("scroll", updateNav)
+      observer.disconnect()
+    }
   }, [])
 
   const chooseInquiry = (value: string) => {
@@ -47,6 +54,7 @@ export function BrowntrailSite() {
       <SiteNav
         menuOpen={menuOpen}
         activeSection={activeSection}
+        scrolled={navScrolled}
         onToggleMenu={() => setMenuOpen(!menuOpen)}
         onCloseMenu={() => setMenuOpen(false)}
       />
